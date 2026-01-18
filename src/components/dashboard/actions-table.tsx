@@ -49,7 +49,7 @@ export default function ActionsTable({ myActionsOnly = false }: { myActionsOnly?
           <TableRow key={item.id}>
             <TableCell>
               <div className="font-medium">{item.description}</div>
-              {item.sifp && <Badge variant="outline" className="mt-1 bg-amber-100 text-amber-800 border-amber-300">SIFp</Badge>}
+              {item.sifp && <Badge variant="warning" className="mt-1">SIFp</Badge>}
             </TableCell>
             <TableCell className="hidden sm:table-cell">
               <div className="flex items-center gap-2">

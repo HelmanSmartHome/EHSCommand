@@ -14,7 +14,7 @@ type StatCardProps = {
 const variantClasses = {
   default: 'text-muted-foreground',
   destructive: 'text-destructive',
-  warning: 'text-yellow-600',
+  warning: 'text-warning-icon',
 };
 
 export default function StatCard({

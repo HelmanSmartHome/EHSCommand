@@ -20,6 +20,9 @@
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
+    --warning: 39 92% 90%;
+    --warning-foreground: 39 84% 26%;
+    --warning-icon: 48 96% 53%;
     --border: 0 0% 89.8%;
     --input: 0 0% 89.8%;
     --ring: 223 53% 55%;
@@ -55,6 +58,9 @@
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
+    --warning: 39 84% 22%;
+    --warning-foreground: 39 92% 77%;
+    --warning-icon: 48 96% 63%;
     --border: 0 0% 14.9%;
     --input: 0 0% 14.9%;
     --ring: 223 53% 55%;
