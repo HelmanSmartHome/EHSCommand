@@ -7,7 +7,7 @@ export default function ActionsPage() {
         <CardTitle>Action Item Management</CardTitle>
       </CardHeader>
       <CardContent>
-        <p>This page will contain a full-featured interface for managing all corrective and preventive actions. Features will include advanced filtering, sorting, creating new actions, and viewing action history.</p>
+        <p>This page will contain a full-featured interface for managing all corrective and preventive actions from Firestore, with features like advanced filtering, sorting, and editing. Coming soon!</p>
       </CardContent>
     </Card>
   );

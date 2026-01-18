@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import MainLayout from '@/components/main-layout';
+import { FirebaseProvider } from '@/firebase';
+import { FirebaseErrorListener } from '@/components/FirebaseErrorListener';
+
 
 export const metadata: Metadata = {
   title: 'EHS Command',
@@ -25,8 +27,11 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <MainLayout>{children}</MainLayout>
-        <Toaster />
+        <FirebaseProvider>
+          <MainLayout>{children}</MainLayout>
+          <Toaster />
+          <FirebaseErrorListener />
+        </FirebaseProvider>
       </body>
     </html>
   );

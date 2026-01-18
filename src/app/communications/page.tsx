@@ -7,7 +7,7 @@ export default function CommunicationsPage() {
         <CardTitle>Safety Communications Engine</CardTitle>
       </CardHeader>
       <CardContent>
-        <p>This module will streamline safety messaging. Users will be able to build, schedule, and archive communications for different cadences (daily, weekly, monthly), using templates that auto-populate with live data.</p>
+        <p>This module will streamline safety messaging. Users will be able to build, schedule, and archive communications for different cadences (daily, weekly, monthly), using templates that auto-populate with live data from Firestore. Coming soon!</p>
       </CardContent>
     </Card>
   );

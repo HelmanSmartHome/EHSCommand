@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read and create their own profile.
+    // They can update their own profile, but not change their role.
+    match /users/{userId} {
+      allow read, create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId
+                      && request.resource.data.role == resource.data.role;
+    }
+
+    // Any authenticated user can create an action item.
+    // They can read all action items.
+    // They can only update/delete action items they own.
+    match /actionItems/{actionItemId} {
+      allow read, create: if request.auth != null;
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.ownerId;
+    }
+  }
+}

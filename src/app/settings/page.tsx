@@ -7,7 +7,7 @@ export default function SettingsPage() {
         <CardTitle>Application Settings</CardTitle>
       </CardHeader>
       <CardContent>
-        <p>This area will allow EHS Admins to configure system settings, manage users and roles, define templates, and set up escalation rules.</p>
+        <p>This area will allow EHS Admins to configure system settings, manage users and roles, define templates, and set up escalation rules using data from Firestore. Coming soon!</p>
       </CardContent>
     </Card>
   );

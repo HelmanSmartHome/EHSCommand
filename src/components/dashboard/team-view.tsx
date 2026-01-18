@@ -11,7 +11,6 @@ import {
   Users,
   AlertTriangle,
 } from 'lucide-react';
-import ActionsTable from '@/components/dashboard/actions-table';
 import TrainingComplianceChart from '@/components/dashboard/training-compliance-chart';
 
 export default function TeamView() {
@@ -48,11 +47,16 @@ export default function TeamView() {
           <CardHeader>
             <CardTitle>Team's Open Actions</CardTitle>
             <CardDescription>
-              All open and overdue actions for your teams.
+              All open and overdue actions for your teams. (Coming Soon)
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ActionsTable />
+            <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center">
+              <h3 className="text-lg font-semibold">Team Actions Unavailable</h3>
+              <p className="text-sm text-muted-foreground">
+                A full table of your team's actions from Firestore will be implemented here.
+              </p>
+            </div>
           </CardContent>
         </Card>
         <Card className="lg:col-span-2">

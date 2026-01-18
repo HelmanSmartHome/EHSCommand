@@ -7,7 +7,7 @@ export default function SifpPage() {
         <CardTitle>SIFp Management System</CardTitle>
       </CardHeader>
       <CardContent>
-        <p>This page will house the dedicated workflow for managing Serious Injury and Fatality (SIFp) potential events. It will include critical control management, verification checklists, and a dashboard for monitoring high-risk hazards.</p>
+        <p>This page will house the dedicated workflow for managing Serious Injury and Fatality (SIFp) potential events. It will include critical control management, verification checklists, and a dashboard for monitoring high-risk hazards from Firestore. Coming soon!</p>
       </CardContent>
     </Card>
   );

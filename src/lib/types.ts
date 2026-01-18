@@ -1,23 +1,29 @@
-export type User = {
-  id: string;
+import { type Timestamp } from 'firebase/firestore';
+
+export type UserProfile = {
+  uid: string;
   name: string;
+  email: string;
+  avatarUrl: string;
   role: 'EHS Engineer' | 'Supervisor' | 'Associate';
 };
 
 export type ActionItem = {
-  id: string;
+  id: string; // Document ID
   description: string;
-  owner: User;
-  dueDate: string;
+  ownerId: string; // User UID
+  dueDate: string; // ISO string
   priority: 'High' | 'Medium' | 'Low';
   status: 'Open' | 'In Progress' | 'Closed' | 'Overdue';
   sifp: boolean;
   area: string;
+  createdAt: Timestamp;
+  updatedAt?: Timestamp;
 };
 
 export type TrainingRecord = {
   course: string;
-  user: User;
+  user: UserProfile;
   completionDate: string;
   expirationDate: string;
   status: 'Compliant' | 'Expiring Soon' | 'Expired';

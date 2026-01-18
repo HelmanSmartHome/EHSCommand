@@ -1,4 +1,5 @@
 'use client';
+import { useState, useMemo } from 'react';
 import {
   Card,
   CardContent,
@@ -15,10 +16,49 @@ import {
   CalendarClock,
 } from 'lucide-react';
 import ActionsTable from '@/components/dashboard/actions-table';
-import TrainingComplianceChart from '@/components/dashboard/training-compliance-chart';
 import TeamView from '@/components/dashboard/team-view';
+import { useUser, useCollection, useFirestore } from '@/firebase';
+import type { ActionItem, UserProfile } from '@/lib/types';
+import { collection, query, where } from 'firebase/firestore';
+import { isAfter, parseISO, differenceInDays } from 'date-fns';
 
 export default function Dashboard() {
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const userActionItemsQuery = useMemo(() => {
+    if (!firestore || !user?.uid) return null;
+    return query(collection(firestore, 'actionItems'), where('ownerId', '==', user.uid));
+  }, [firestore, user]);
+
+  const { data: actionItems, loading: loadingActions } = useCollection<ActionItem>(userActionItemsQuery);
+
+  const usersQuery = useMemo(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'users');
+  }, [firestore]);
+
+  const { data: users, loading: loadingUsers } = useCollection<UserProfile>(usersQuery);
+
+  const now = new Date();
+
+  const myOpenActions = useMemo(() => actionItems?.filter(item => item.status !== 'Closed') || [], [actionItems]);
+
+  const overdueCount = useMemo(() => 
+    myOpenActions.filter(item => isAfter(now, parseISO(item.dueDate))).length,
+    [myOpenActions, now]
+  );
+  
+  const dueThisWeekCount = useMemo(() =>
+    myOpenActions.filter(item => {
+      const diff = differenceInDays(parseISO(item.dueDate), now);
+      return diff >= 0 && diff <= 7;
+    }).length,
+    [myOpenActions, now]
+  );
+  
+  const sifpCount = useMemo(() => myOpenActions.filter(item => item.sifp).length, [myOpenActions]);
+
   return (
     <div className="flex-1 space-y-4">
       <Tabs defaultValue="my-work" className="space-y-4">
@@ -30,25 +70,25 @@ export default function Dashboard() {
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <StatCard
               title="Overdue Actions"
-              value="12"
+              value={overdueCount.toString()}
               icon={AlertTriangle}
               variant="destructive"
             />
             <StatCard
               title="Due This Week"
-              value="8"
+              value={dueThisWeekCount.toString()}
               icon={CalendarClock}
               variant="warning"
             />
             <StatCard
               title="SIFp Actions"
-              value="3"
+              value={sifpCount.toString()}
               icon={ShieldAlert}
               variant="warning"
             />
             <StatCard
               title="Trainings Expiring"
-              value="5"
+              value="5" // Placeholder
               icon={ListTodo}
               variant="default"
             />
@@ -62,7 +102,7 @@ export default function Dashboard() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ActionsTable myActionsOnly={true} />
+                <ActionsTable actionItems={actionItems || []} users={users || []} isLoading={loadingActions || loadingUsers} />
               </CardContent>
             </Card>
           </div>
